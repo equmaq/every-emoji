@@ -1,0 +1,9 @@
+{
+  "name": "Low Battery",
+  "slug": "low-battery",
+  "char": "",
+  "category": "emoji",
+  "design": "google",
+  "source_version": "481",
+  "icon": "icon.png"
+}
