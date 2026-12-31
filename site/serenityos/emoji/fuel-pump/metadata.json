@@ -1,0 +1,9 @@
+{
+  "name": "Fuel Pump",
+  "slug": "fuel-pump",
+  "char": "",
+  "category": "emoji",
+  "design": "serenityos",
+  "source_version": "484",
+  "icon": "icon.png"
+}
