@@ -1,0 +1,9 @@
+{
+  "name": "Low Battery",
+  "slug": "low-battery",
+  "char": "",
+  "category": "emoji",
+  "design": "microsoft-teams",
+  "source_version": "400",
+  "icon": "icon.png"
+}
