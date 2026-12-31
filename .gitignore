@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.scraper.lock
+scraper.log
+site-final-test/
+site-version-test/
+site-test/
