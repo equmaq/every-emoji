@@ -8,6 +8,7 @@ The forum in question adds the site icon of any links you post next to the link.
 The repository includes:
 
 - `scraper.py` — discovers emoji URLs, downloads vendor artwork, and generates the static site.
+- `push_design_folders.py` — publishes the generated emoji design folders in separate Git pushes.
 - `entries.json` — cached emoji entry discovery data.
 - `scraper.log` — optional scraper progress and error log.
 - `site/` — the deployable static website.
@@ -217,6 +218,22 @@ http://127.0.0.1:4173/
 ## GitHub Pages Deployment
 
 Publish the repository root through GitHub Pages. `index.html` loads `site/manifest.json`, while icon cards and links point into `site/<vendor>/...`.
+
+### Pushing a large collection
+
+If the generated site is too large for one GitHub push, first commit the script and the complete generated snapshot with a clean working tree. Preview the upload plan:
+
+```bash
+python3 push_design_folders.py
+```
+
+The script treats each `site/<design>/emoji/<slug>/` directory as one push and reserves one separate push for repository metadata. It uses a conservative 1.8 GiB raw-content ceiling per design folder. After reviewing the dry run, execute the pushes with:
+
+```bash
+python3 push_design_folders.py --execute
+```
+
+Each folder is pushed as its own commit. On completion, the checked-out branch points at the uploaded history; its previous local tip is retained as `backup/pre-folder-push-<timestamp>`. If a push is interrupted, rerun the script to continue from the remote branch's current tip.
 
 ## Important Notes
 

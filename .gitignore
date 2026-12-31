@@ -5,3 +5,7 @@ scraper.log
 site-final-test/
 site-version-test/
 site-test/
+push_design_folders.py
+README.md
+scraper.py
+scraper.log
