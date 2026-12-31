@@ -1,0 +1,9 @@
+{
+  "name": "Low Battery",
+  "slug": "low-battery",
+  "char": "",
+  "category": "emoji",
+  "design": "apple",
+  "source_version": "453",
+  "icon": "icon.png"
+}
