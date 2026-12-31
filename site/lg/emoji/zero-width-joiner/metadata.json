@@ -1,0 +1,9 @@
+{
+  "name": "Zero Width Joiner",
+  "slug": "zero-width-joiner",
+  "char": "",
+  "category": "emoji",
+  "design": "lg",
+  "source_version": "57",
+  "icon": "icon.png"
+}
