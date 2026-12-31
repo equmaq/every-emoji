@@ -227,13 +227,13 @@ If the generated site is too large for one GitHub push, first commit the script 
 python3 push_design_folders.py
 ```
 
-The script treats each `site/<design>/emoji/<slug>/` directory as one push and reserves one separate push for repository metadata. It uses a conservative 1.8 GiB raw-content ceiling per design folder. After reviewing the dry run, execute the pushes with:
+The script treats each direct child of `site/` (for example, `site/google/`) as one push and reserves one separate push for repository metadata. It uses a conservative 1.8 GiB raw-content ceiling. Only if a direct child exceeds that ceiling does it split that design into smaller child-directory pushes. After reviewing the dry run, execute the pushes with:
 
 ```bash
 python3 push_design_folders.py --execute
 ```
 
-Each folder is pushed as its own commit. On completion, the checked-out branch points at the uploaded history; its previous local tip is retained as `backup/pre-folder-push-<timestamp>`. If a push is interrupted, rerun the script to continue from the remote branch's current tip.
+Each batch is pushed as its own commit. On completion, the checked-out branch points at the uploaded history; its previous local tip is retained as `backup/pre-folder-push-<timestamp>`. If a push is interrupted, rerun the script to continue from the remote branch's current tip.
 
 ## Important Notes
 
